@@ -3,6 +3,11 @@
 基于 **RAG（检索增强生成）** 架构的企业知识库问答系统，支持 PDF 上传、自动索引、混合检索和智能问答。
 
 ---
+## 效果演示
+
+点击观看完整演示视频：[RAG智能问答系统演示](https://www.bilibili.com/video/BV1uj7W6hE8X/?spm_id_from=333.1387.homepage.video_card.click)
+
+[![系统演示截图](https://www.bilibili.com/video/BV1uj7W6hE8X/?spm_id_from=333.1387.homepage.video_card.click)](https://www.bilibili.com/video/BV1uj7W6hE8X/?spm_id_from=333.1387.homepage.video_card.click)
 
 ## 一、项目简介
 
@@ -455,15 +460,31 @@ pip install matplotlib numpy
 cd D:\Desktop\knowledge-intelligence-system
 
 # 2. 启动 FastAPI 服务
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn app.main:app --reload
 
 # 3. 打开浏览器访问
 # API 文档：http://127.0.0.1:8000/docs
-# 前端界面：http://127.0.0.1:8000/web
+# 前端界面：http://127.0.0.1:8000
+#ReDoc：http://127.0.0.1:8000/redoc
 ```
 
 ---
+<!-- 新建聊天
+POST /new_chat
+查看聊天历史
+GET /history
+查看某个 Chunk
+GET /chunk?title=GBT+44109-2024.pdf&chunk=11
+查看整篇文档
+GET /document?title=GBT+44109-2024.pdf
+查看知识库文档列表
+GET /documents
+上传 PDF
+POST /upload
 
+FormData：
+
+file -->
 ## 十三、项目结果
 
 最新评估结果（`evaluation_report.json`）：
