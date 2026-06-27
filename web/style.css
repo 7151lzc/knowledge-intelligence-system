@@ -1,0 +1,478 @@
+/*=========================================================
+  企业知识库问答系统 — 视觉令牌 (Design Tokens)
+=========================================================*/
+:root{
+    /* 色彩 */
+    --ink:        #1B1F3B;   /* 深靛蓝 — 侧栏 / 标题 */
+    --ink-soft:   #2A2F55;
+    --paper:      #F7F6F2;   /* 暖白纸色 — 主背景 */
+    --surface:    #FFFFFF;   /* 卡片 / 气泡背景 */
+    --accent:     #5B5FEF;   /* 靛蓝强调色 */
+    --accent-dim: #EFEEFD;
+    --accent-ink: #3F3FCB;
+    --line:       #E7E4DD;   /* 发丝分隔线 */
+    --text:       #2B2B33;
+    --text-mute:  #8A8C9C;
+    --text-faint: #B7B6C9;
+
+    /* 圆角 / 阴影 */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 18px;
+    --shadow-sm: 0 1px 2px rgba(27,31,59,0.06);
+    --shadow-md: 0 8px 24px rgba(27,31,59,0.10);
+
+    /* 排版 */
+    --font-ui: -apple-system, "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+    --font-mono: "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: var(--font-ui);
+    background: var(--paper);
+    color: var(--text);
+    height:100vh;
+    overflow:hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.layout{
+    display:flex;
+    height:100vh;
+}
+
+/*======================
+ 左侧 · 侧栏
+=======================*/
+.sidebar{
+    width:272px;
+    flex-shrink:0;
+    background: var(--ink);
+    color: white;
+    display:flex;
+    flex-direction:column;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:24px 20px 20px;
+}
+
+.brand-mark{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background: linear-gradient(155deg, var(--accent), #8285FF);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:15px;
+    flex-shrink:0;
+    box-shadow: 0 4px 12px rgba(91,95,239,0.35);
+}
+
+.brand-title{
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:0.2px;
+    line-height:1.3;
+}
+
+.brand-subtitle{
+    font-size:12px;
+    color: rgba(255,255,255,0.45);
+    margin-top:2px;
+}
+
+.new-chat{
+    margin:4px 16px 18px;
+    padding:11px 14px;
+    background: rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    color:white;
+    border-radius: var(--r-md);
+    cursor:pointer;
+    font-size:14px;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.new-chat:hover{
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.new-chat-icon{
+    font-size:16px;
+    line-height:1;
+    color: var(--accent);
+    font-weight:700;
+}
+
+.chat-list-label{
+    padding:4px 22px 8px;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color: rgba(255,255,255,0.32);
+    text-transform:uppercase;
+}
+
+.chat-list{
+    flex:1;
+    overflow:auto;
+    padding:0 12px 12px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.chat-list::-webkit-scrollbar{ width:6px; }
+.chat-list::-webkit-scrollbar-thumb{ background: rgba(255,255,255,0.14); border-radius:6px; }
+
+.chat-item{
+    padding:11px 12px;
+    border-radius: var(--r-sm);
+    cursor:pointer;
+    font-size:13.5px;
+    line-height:1.4;
+    color: rgba(255,255,255,0.72);
+    word-break:break-all;
+    border:1px solid transparent;
+    transition: background .15s ease, color .15s ease;
+}
+
+.chat-item:hover{
+    background: rgba(255,255,255,0.07);
+    color: white;
+}
+
+.chat-item.active{
+    background: var(--accent-dim);
+    color: var(--accent-ink);
+    font-weight:600;
+}
+
+/*======================
+ 右侧 · 主区域
+=======================*/
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+    min-width:0;
+    background: var(--paper);
+}
+
+.messages{
+    flex:1;
+    overflow:auto;
+    padding:36px 18% 24px;
+}
+
+.messages:empty::before{
+    content: "今天有什么可以帮你？";
+    display:flex;
+    height:100%;
+    align-items:center;
+    justify-content:center;
+    color: var(--text-faint);
+    font-size:20px;
+    font-weight:500;
+}
+
+@media (max-width: 1100px){
+    .messages{ padding:30px 6% 20px; }
+}
+
+/*======================
+ 消息
+=======================*/
+.message{
+    margin-bottom:22px;
+    display:flex;
+}
+
+.message.user{
+    justify-content:flex-end;
+}
+
+.message.ai{
+    justify-content:flex-start;
+}
+
+.bubble{
+    display:inline-block;
+    max-width:78%;
+    padding:14px 17px;
+    border-radius: var(--r-lg);
+    white-space:pre-wrap;
+    line-height:1.75;
+    font-size:15px;
+}
+
+.user .bubble{
+    background: var(--ink);
+    color: white;
+    border-bottom-right-radius:6px;
+}
+
+.ai .bubble{
+    background: var(--surface);
+    border:1px solid var(--line);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    border-bottom-left-radius:6px;
+}
+
+/*======================
+ 来源引用
+=======================*/
+.sources{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.sources:empty{
+    display:none;
+    border-top:none;
+    margin-top:0;
+    padding-top:0;
+}
+
+.source{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px 7px 10px;
+    background: var(--accent-dim);
+    color: var(--accent-ink);
+    border-radius: 999px;
+    cursor:pointer;
+    font-size:12.5px;
+    font-weight:500;
+    line-height:1.3;
+    border:1px solid transparent;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+
+.source:hover{
+    background: white;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.source-icon{
+    flex-shrink:0;
+    opacity:0.85;
+}
+
+.source-chunk{
+    font-family: var(--font-mono);
+    font-size:11px;
+    color: var(--text-mute);
+    background: rgba(255,255,255,0.6);
+    padding:1px 6px;
+    border-radius:5px;
+}
+
+/*======================
+ 输入区
+=======================*/
+.input-area{
+    padding:16px 18% 20px;
+    background: linear-gradient(to bottom, rgba(247,246,242,0), var(--paper) 40%);
+}
+
+@media (max-width: 1100px){
+    .input-area{ padding:14px 6% 18px; }
+}
+
+.input-shell{
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+    background: var(--surface);
+    border:1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding:10px 10px 10px 18px;
+    box-shadow: var(--shadow-md);
+}
+
+textarea{
+    flex:1;
+    height:52px;
+    max-height:160px;
+    resize:none;
+    border:none;
+    outline:none;
+    padding:8px 0;
+    font-size:15px;
+    font-family: var(--font-ui);
+    line-height:1.6;
+    background:transparent;
+    color: var(--text);
+}
+
+textarea::placeholder{
+    color: var(--text-faint);
+}
+
+.send-btn{
+    flex-shrink:0;
+    height:40px;
+    padding:0 18px;
+    border:none;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition: background .15s ease, transform .1s ease;
+}
+
+.send-btn:hover{
+    background: var(--accent-ink);
+}
+
+.send-btn:active{
+    transform: scale(0.97);
+}
+
+.input-hint{
+    text-align:center;
+    font-size:11.5px;
+    color: var(--text-faint);
+    margin-top:10px;
+}
+
+/*======================
+ Modal
+=======================*/
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background: rgba(27,31,59,0.45);
+    backdrop-filter: blur(2px);
+    z-index:10;
+}
+
+.modal-content{
+    width:min(720px, 84%);
+    max-height:78vh;
+    margin:6% auto;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 22px;
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+}
+
+.modal-title{
+    font-size:15px;
+    font-weight:600;
+    color: var(--ink);
+}
+
+.close{
+    font-size:24px;
+    line-height:1;
+    color: var(--text-mute);
+    cursor:pointer;
+    transition: color .15s ease;
+}
+
+.close:hover{
+    color: var(--text);
+}
+
+pre{
+    margin:0;
+    padding:22px;
+    overflow:auto;
+    white-space:pre-wrap;
+    word-break:break-word;
+    line-height:1.85;
+    font-size:14px;
+    color: var(--text);
+    font-family: var(--font-ui);
+}
+
+/*======================
+ 焦点可见性 (a11y)
+=======================*/
+button:focus-visible,
+textarea:focus-visible,
+.chat-item:focus-visible,
+.source:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+}
+.drop-zone{
+
+    border:2px dashed #4f8dfd;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    margin-bottom:18px;
+
+    text-align:center;
+
+    color:#666;
+
+    background:#fafcff;
+
+    transition:.2s;
+
+}
+
+.drop-zone.drag{
+
+    background:#eef5ff;
+
+    border-color:#1d6cff;
+
+}
+
+.drop-zone input{
+
+    margin-top:10px;
+
+}

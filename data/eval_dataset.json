@@ -1,0 +1,27 @@
+[
+  {
+    "question": "什么是RAG",
+    "ground_truth": "RAG是一种检索增强生成技术",
+    "relevant_chunk_id": "chunk_001"
+  },
+  {
+    "question": "RAG有什么作用",
+    "ground_truth": "提升大模型回答准确率",
+    "relevant_chunk_id": "chunk_002"
+  },
+  {
+    "question": "什么是Embedding",
+    "ground_truth": "Embedding是文本向量化表示",
+    "relevant_chunk_id": "chunk_003"
+  },
+  {
+    "question": "什么是向量数据库",
+    "ground_truth": "用于存储和检索向量数据",
+    "relevant_chunk_id": "chunk_004"
+  },
+  {
+    "question": "什么是BM25",
+    "ground_truth": "一种关键词检索算法",
+    "relevant_chunk_id": "chunk_005"
+  }
+]

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业知识库问答系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- 左侧 -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-mark">知</div>
+      <div class="brand-text">
+        <div class="brand-title">企业知识库</div>
+        <div class="brand-subtitle">智能问答助手</div>
+      </div>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">
+      <span class="new-chat-icon">+</span>
+      新建聊天
+    </button>
+
+    <div class="chat-list-label">历史会话</div>
+
+    <div id="chat-list" class="chat-list"></div>
+
+  </aside>
+
+  <!-- 右侧 -->
+  <main class="main">
+
+    <div id="messages" class="messages"></div>
+    <div id="drop-zone" class="drop-zone">
+
+    📄 拖拽PDF到这里
+
+    或
+
+    <input
+        id="pdfFile"
+        type="file"
+        accept=".pdf"
+    >
+
+    </div>
+    <div class="input-area">
+      <div class="input-shell">
+        <textarea
+          id="question"
+          placeholder="请输入问题，按 Enter 发送，Shift + Enter 换行..."
+        ></textarea>
+        <button class="send-btn" onclick="ask()" aria-label="发送">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 11.5L20 4L13 21L10.5 13.5L3 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          发送
+        </button>
+      </div>
+      <div class="input-hint">回答内容由 AI 生成，请结合知识库原文核实重要信息</div>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- 原文弹窗 -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title">原文片段</div>
+      <span class="close" onclick="closeModal()">&times;</span>
+    </div>
+    <pre id="chunk-content"></pre>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

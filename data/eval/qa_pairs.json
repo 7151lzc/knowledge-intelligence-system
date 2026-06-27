@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "question": "年假多少天",
+        "gold_answer": "员工享有10天带薪年假",
+        "gold_chunk": "员工享有10天带薪年假"
+    },
+    {
+        "id": 2,
+        "question": "病假怎么申请",
+        "gold_answer": "员工需提交病假申请",
+        "gold_chunk": "员工需提交病假申请"
+    },
+    {
+        "id": 3,
+        "question": "工作制度是什么",
+        "gold_answer": "公司实行弹性工作制",
+        "gold_chunk": "公司实行弹性工作制"
+    }
+]
